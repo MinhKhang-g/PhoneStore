@@ -1,0 +1,263 @@
+/* ==========================================================================
+   1. RESET CSS & GLOBAL STYLES (Thiết lập quy chuẩn chung)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f4f4f7;
+    color: #333;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- NÚT LÊN ĐẦU TRANG --- */
+.btn-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+    background-color: #1a1a1a;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-in-out;
+}
+.btn-to-top:hover { background-color: #ff4d4d; }
+.btn-to-top.show { opacity: 1; visibility: visible; }
+
+/* ==========================================================================
+   2. UNIFIED HEADER (Thanh menu đồng bộ chuẩn 3 khối)
+   ========================================================================== */
+header {
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.header-left { flex: 0 0 20%; display: flex; align-items: center; }
+.header-center { flex: 0 0 45%; display: flex; justify-content: center; }
+
+.search-box { display: flex; width: 100%; max-width: 550px; }
+.search-box input { flex: 1; padding: 10px 15px; border: none; border-radius: 4px 0 0 4px; outline: none; font-size: 14px; color: #000; }
+.search-box button { padding: 10px 20px; background-color: #ff4d4d; color: white; border: none; border-radius: 0 4px 4px 0; cursor: pointer; font-weight: bold; }
+
+.header-right { flex: 0 0 35%; display: flex; justify-content: flex-end; align-items: center; gap: 15px; }
+.main-menu ul { display: flex; list-style: none; gap: 15px; margin: 0; padding: 0; }
+.main-menu ul li a { font-weight: 600; font-size: 14px; color: #ddd; }
+.main-menu ul li a:hover { color: #ff4d4d; }
+.btn-auth { font-size: 14px; background: #333; padding: 6px 12px; border-radius: 4px; color: #fff; display: inline-block; }
+.btn-auth:hover { background: #444; color: #ff4d4d; }
+.cart-icon { background-color: #ff4d4d; padding: 8px 15px; border-radius: 4px; font-weight: bold; font-size: 14px; color: #fff; }
+
+/* ==========================================================================
+   3. MAIN LAYOUT & GRID (Bố cục cấu trúc trang chủ)
+   ========================================================================== */
+.banner {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 300px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+.btn-banner { margin-top: 15px; padding: 12px 25px; background-color: #ff4d4d; color: white; font-weight: bold; border-radius: 5px; box-shadow: 0 4px 10px rgba(255,77,77,0.3); transition: 0.2s; }
+.btn-banner:hover { background-color: #e04343; transform: scale(1.03); color: #fff; }
+
+.main-layout-container { display: flex; padding: 40px 5%; gap: 25px; }
+
+/* Bộ lọc Sidebar bên trái */
+.filter-sidebar { flex: 0 0 250px; background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); height: fit-content; }
+.filter-sidebar h3 { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #eee; font-size: 18px; font-weight: bold; }
+.filter-group { margin-bottom: 20px; }
+.filter-group h4 { margin-bottom: 10px; color: #555; font-size: 15px; font-weight: 600; }
+.filter-group label { display: block; margin-bottom: 8px; cursor: pointer; font-size: 14px; }
+.btn-apply-filter { width: 100%; padding: 10px; background-color: #1a1a1a; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.btn-apply-filter:hover { background-color: #ff4d4d; transition: 0.3s; }
+
+/* Khung hiển thị sản phẩm */
+.products-display { flex: 1; }
+.category-block h2 { margin-bottom: 20px; border-left: 5px solid #ff4d4d; padding-left: 10px; font-size: 22px; font-weight: bold; }
+
+/* Khối cấu trúc thẻ bọc sản phẩm riêng lẻ */
+.product-item {
+    background-color: white; padding: 15px; border-radius: 8px; border: 1px solid #f0f0f0;
+    text-align: center; display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s;
+    width: 100%; height: 100%;
+}
+.product-item:hover { transform: translateY(-4px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-color: #ff4d4d; }
+.product-item img { max-width: 100%; height: 160px; object-fit: contain; margin: 10px auto; display: block; }
+.product-item h3 { font-size: 14px; line-height: 1.4; margin-bottom: 10px; color: #333; font-weight: 600; text-align: left; height: 40px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.product-item .price { color: #ff4d4d; font-weight: bold; font-size: 16px; margin-bottom: 10px; text-align: left; }
+.product-item .price del { color: #999; font-size: 13px; margin-left: 5px; font-weight: normal; }
+
+.btn-detail { display: block; padding: 8px; background-color: #f0f0f0; color: #333; border-radius: 4px; font-weight: bold; font-size: 13px; text-align: center; }
+.btn-detail:hover { background-color: #e0e0e0; }
+
+.tag, .tag-accessory { display: inline-block; align-self: flex-start; padding: 2px 6px; font-size: 11px; font-weight: bold; border-radius: 3px; text-transform: uppercase; }
+.tag { background-color: #fff3e0; color: #e65100; }
+.tag-accessory { background-color: #e8f5e9; color: #2e7d32; }
+
+/* ==========================================================================
+   4. PRODUCT DETAIL PAGE (Trang chi tiết sản phẩm)
+   ========================================================================== */
+.detail-page-main { padding: 30px 5%; }
+.product-title-bar { border-bottom: 1px solid #ddd; padding-bottom: 15px; margin-bottom: 20px; }
+.product-title-bar h2 { font-size: 24px; color: #1a1a1a; font-weight: 700; }
+.rating-brief { color: #ffb300; font-size: 14px; margin-top: 5px; }
+
+.product-essential { display: flex; gap: 40px; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.gallery-container, .options-container { flex: 1; }
+.main-image img { max-width: 100%; height: 350px; object-fit: contain; display: block; margin: 0 auto; transition: transform 0.3s ease; }
+.thumbnail-list { display: flex; gap: 10px; margin-top: 15px; justify-content: center; }
+.thumb-item { width: 70px; height: 70px; border: 1px solid #ddd; padding: 5px; cursor: pointer; border-radius: 4px; background: #fff; }
+.thumb-item.active, .thumb-item:hover { border-color: #ff4d4d; }
+.thumb-item img { width: 100%; height: 100%; object-fit: contain; }
+
+.option-group { margin-bottom: 20px; }
+.option-group h4 { margin-bottom: 10px; color: #555; font-size: 15px; font-weight: 600; }
+.option-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-opt { padding: 8px 12px; border: 1px solid #ddd; background: white; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: bold; text-align: center; }
+.btn-opt.active, .btn-opt:hover { border-color: #ff4d4d; color: #ff4d4d; background: #fff5f5; }
+
+.purchase-actions { margin-top: 25px; display: flex; flex-direction: column; gap: 10px; }
+.btn-buy-now { background: #d32f2f; color: white; border: none; padding: 12px; font-size: 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.btn-buy-now:hover { background: #b71c1c; }
+.btn-add-to-cart-large { border: 1px solid #d32f2f; color: #d32f2f; background: white; padding: 12px; font-size: 15px; font-weight: bold; border-radius: 5px; cursor: pointer; }
+
+/* Bảng thông số kỹ thuật */
+.product-details-bottom { display: flex; gap: 40px; margin-top: 30px; }
+.specs-box, .reviews-box { flex: 1; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.specs-box h3, .reviews-box h3 { font-size: 18px; font-weight: bold; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 2px solid #f0f0f0; }
+.specs-table { width: 100%; border-collapse: collapse; }
+.specs-table tr:nth-child(odd) { background-color: #f9f9f9; }
+.specs-table td { padding: 12px; border: 1px solid #eee; font-size: 14px; }
+
+.rating-dashboard { display: flex; gap: 30px; align-items: center; background: #fff5f5; padding: 15px; border-radius: 8px; margin-bottom: 25px; }
+.rating-score h1 { color: #ff4d4d; font-size: 36px; margin:0; font-weight: bold; }
+.rating-details-bar { flex: 1; font-size: 13px; }
+.rating-details-bar progress { width: 60%; margin-left: 10px; }
+
+.comment-item { border-bottom: 1px solid #eee; padding: 15px 0; }
+.verified { color: #2e7d32; font-size: 12px; font-weight: bold; margin-left: 10px; }
+.stars { color: #ffb300; font-size: 12px; margin: 5px 0; }
+
+/* ==========================================================================
+   5. NEWS SECTION (Khu vực tin tức công nghệ)
+   ========================================================================== */
+.news-section { padding: 40px 5%; background-color: #fff; margin-top: 30px; }
+.news-section h2 { margin-bottom: 25px; border-left: 5px solid #ff4d4d; padding-left: 10px; font-size: 22px; font-weight: bold; }
+.news-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+.news-card { background-color: #f8f9fa; border-radius: 8px; overflow: hidden; border: 1px solid #eee; transition: 0.3s; display: flex; align-items: center; gap: 15px; }
+.news-card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.news-card img { width: 200px; height: 140px; object-fit: cover; flex-shrink: 0; }
+.news-content { padding: 15px; flex: 1; }
+.news-content h3 { font-size: 15px; margin-bottom: 8px; color: #1a1a1a; font-weight: bold; line-height: 1.4; }
+.news-content h3:hover { color: #ff4d4d; }
+.news-date { font-size: 12px; color: #888; margin-bottom: 8px; }
+.news-desc { font-size: 13px; color: #666; }
+
+/* ==========================================================================
+   6. CART PAGE & TABLE (Trang giỏ hàng)
+   ========================================================================== */
+.cart-container { padding: 40px 5%; min-height: 60vh; }
+.cart-container h2 { margin-bottom: 20px; font-weight: bold; }
+.cart-table { width: 100%; border-collapse: collapse; background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 20px; }
+.cart-table th, .cart-table td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; vertical-align: middle; }
+.cart-table th { background-color: #1a1a1a; color: white; font-size: 14px; font-weight: bold; }
+.cart-table input[type="number"] { width: 60px; padding: 5px; text-align: center; border: 1px solid #ccc; border-radius: 4px; }
+.btn-delete { background-color: #dc3545; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px; }
+.btn-delete:hover { background-color: #bd2130; }
+.cart-summary { text-align: right; background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.cart-summary h3 { margin-bottom: 15px; color: #1a1a1a; font-size: 18px; font-weight: bold; }
+.cart-summary h3 span { color: #ff4d4d; }
+.btn-checkout { padding: 12px 30px; background-color: #28a745; color: white; border: none; font-size: 15px; font-weight: bold; border-radius: 4px; cursor: pointer; }
+.btn-checkout:hover { background-color: #218838; }
+
+/* ==========================================================================
+   7. AUTHENTICATION (Trang đăng nhập tài khoản)
+   ========================================================================== */
+.auth-container { display: flex; justify-content: center; align-items: center; padding: 50px 5%; min-height: 70vh; }
+.auth-card { background-color: white; width: 100%; max-width: 420px; padding: 30px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.auth-card input[type="radio"] { display: none; }
+.auth-nav-labels { display: flex; justify-content: space-around; border-bottom: 2px solid #eee; margin-bottom: 25px; }
+.auth-nav-labels label { font-weight: bold; font-size: 15px; color: #888; cursor: pointer; padding-bottom: 10px; width: 50%; text-align: center; }
+
+.auth-form .input-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+.auth-form .input-group label { font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #444; text-align: left; }
+.auth-form .input-group input { padding: 10px; border: 1px solid #ccc; border-radius: 4px; outline: none; font-size: 14px; }
+.auth-form .input-group input:focus { border-color: #ff4d4d; }
+
+.btn-auth-submit { width: 100%; padding: 12px; background-color: #ff4d4d; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.btn-register-color { background-color: #28a745; }
+
+/* Logic ẩn hiện tab không cần JS */
+.auth-card .form-register { display: none; }
+#tab-login:checked ~ .auth-nav-labels .label-login { color: #ff4d4d; border-bottom: 3px solid #ff4d4d; }
+#tab-login:checked ~ .form-login { display: block; }
+#tab-register:checked ~ .auth-nav-labels .label-register { color: #28a745; border-bottom: 3px solid #28a745; }
+#tab-register:checked ~ .form-login { display: none; }
+#tab-register:checked ~ .form-register { display: block; }
+
+/* ==========================================================================
+   8. FOOTER SYSTEM (Hệ thống chân trang tối giản hiện đại)
+   ========================================================================== */
+.site-footer { background-color: #f5f5f7; color: #515154; margin-top: 60px; padding: 50px 0; border-top: 1px solid #e3e3e8; font-size: 14px; }
+.site-footer .footer-container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; padding: 0 5%; max-width: 1200px; margin: 0 auto; }
+.site-footer .footer-col { flex: 1; min-width: 240px; }
+.site-footer .footer-col h4 { color: #1d1d1f; font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+.site-footer .footer-col p { margin-bottom: 12px; line-height: 1.5; }
+.site-footer .footer-col p strong { color: #ff4d4d; font-size: 15px; }
+.site-footer .footer-col .time-note { color: #86868b; font-size: 13px; }
+.site-footer .footer-col ul { list-style: none; margin:0; padding:0; }
+.site-footer .footer-col ul li { margin-bottom: 10px; }
+.site-footer .footer-col ul li a:hover { color: #ff4d4d; }
+.brand-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.tag-item { display: inline-block; background: #ffff00; color: #000; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; font-style: italic; }
+.tag-item.custom-admin { background: #ff0000; color: #ffffff; }
+
+/* ==========================================================================
+   9. MEDIA QUERY RESPONSIVE (ĐÁP ỨNG DI ĐỘNG KHÔNG LO VỠ KHUNG)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .main-layout-container { flex-direction: column; }
+    .filter-sidebar { flex: 0 0 100%; width: 100%; margin-bottom: 20px; }
+    .product-essential, .product-details-bottom { flex-direction: column; gap: 30px; }
+    .news-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 576px) {
+    header { flex-direction: column; gap: 12px; padding: 15px; }
+    .header-left, .header-center, .header-right { flex: 0 0 100%; width: 100%; justify-content: center; }
+    .main-menu ul { justify-content: center; }
+    .banner h2 { font-size: 24px !important; }
+}

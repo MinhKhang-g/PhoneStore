@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách sản phẩm</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+                        <rect x="5" y="2" width="14" height="20" rx="3" fill="#ff4d4d"/>
+                        <rect x="6.5" y="4" width="11" height="14" rx="1.5" fill="#ffffff"/>
+                        <circle cx="12" cy="20" r="1" fill="#ffffff"/>
+                        <path d="M13 6L10 11H13L12 16L15 11H12L13 6Z" fill="#ff4d4d"/>
+                    </svg>
+                    <h1 style="font-size: 24px; font-weight: 800; margin: 0; line-height: 1; letter-spacing: -0.5px; color: #ff4d4d;">
+                        Phone<span style="color: #ffffff;">Store</span>
+                    </h1>
+                </a>
+            </div>
+            <div class="search-box">
+                <input type="text" placeholder="Tìm kiếm điện thoại, phụ kiện...">
+                <button type="button">Tìm</button>
+            </div>
+        </div>
+        <nav class="main-menu">
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="products.html">Sản phẩm</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <div class="auth-buttons">
+                <a href="#" class="btn-auth">Đăng ký</a>
+                <span class="divider">|</span>
+                <a href="#" class="btn-auth">Đăng nhập</a>
+            </div>
+            <a href="cart.html" class="cart-icon">Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <main class="products-page-container">
+        
+        <aside class="filter-sidebar">
+            <h3>Bộ lọc sản phẩm</h3>
+            
+            <div class="filter-group">
+                <h4>Danh mục</h4>
+                <label><input type="checkbox" name="category" value="phone"> Điện thoại</label>
+                <label><input type="checkbox" name="category" value="accessory"> Phụ kiện</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Thương hiệu</h4>
+                <label><input type="checkbox" name="brand" value="apple"> Apple</label>
+                <label><input type="checkbox" name="brand" value="samsung"> Samsung</label>
+                <label><input type="checkbox" name="brand" value="jbl"> JBL / Anker</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Mức giá</h4>
+                <label><input type="radio" name="price" value="under-5"> Dưới 5 triệu</label>
+                <label><input type="radio" name="price" value="5-15"> 5 - 15 triệu</label>
+                <label><input type="radio" name="price" value="over-15"> Trên 15 triệu</label>
+            </div>
+            
+            <button class="btn-apply-filter">Áp dụng lọc</button>
+        </aside>
+
+        <section class="products-display">
+    
+    <div class="category-block">
+        <h2>Điện thoại nổi bật</h2>
+        <div class="product-list">
+            <article class="product-item">
+                <span class="tag">Trả góp 0%</span>
+                <img src="images/iphone.jpg" alt="iPhone">
+                <h3>iPhone 17 Pro 256GB</h3>
+                <p class="price">33.790.000 đ <del>34.990.000 đ</del></p>
+                <a href="detail.html" class="btn-detail">Xem chi tiết</a>
+            </article>
+            </div>
+    </div>
+
+    <div class="category-block" style="margin-top: 40px;">
+        <h2>Phụ kiện mua kèm giá sốc</h2>
+        <div class="product-list">
+            <article class="product-item">
+                <span class="tag-accessory">Giảm 15%</span>
+                <img src="images/airpods.jpg" alt="Airpods">
+                <h3>Tai nghe Apple AirPods 3</h3>
+                <p class="price">4.390.000 đ</p>
+                <a href="#" class="btn-detail">Xem chi tiết</a>
+            </article>
+            </div>
+    </div>
+</section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Tổng đài hỗ trợ</h4>
+                <p>Mua hàng: <a href="tel:18002097"><strong>1800.2097</strong></a> <span class="time-note">(7h30 - 22h00)</span></p>
+                <p>Khiếu nại: <a href="tel:18002063"><strong>1800.2063</strong></a> <span class="time-note">(8h00 - 21h30)</span></p>
+            </div>
+            <div class="footer-col">
+                <h4>Thông tin & Chính sách</h4>
+                <ul>
+                    <li><a href="#">Mua hàng và thanh toán Online</a></li>
+                    <li><a href="#">Chính sách giao hàng toàn quốc</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Hệ thống PhoneStore</h4>
+                </div><div class="brand-tags">
+                    <span class="tag-item">thegioididong</span>
+                    <span class="tag-item custom-admin">CellphoneS</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
